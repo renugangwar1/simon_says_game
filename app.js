@@ -10,14 +10,18 @@ let level = 0;
 
 let h2 = document.querySelector("h2");
 
-document.addEventListener("keypress", function () {
+function startGame() {
     if (started == false) {
         console.log("game is started");
         started = true;
 
         levelUp();
     }
-});
+}
+
+// A key press or a tap anywhere starts the game.
+document.addEventListener("keypress", startGame);
+document.addEventListener("click", startGame);
 
 function gameFlash(btn) {
     btn.classList.add("flash");
@@ -69,7 +73,7 @@ function checkAns(idx) {
       }
 
     } else {
-        h2.innerHTML= `Game Over! Your score was <b>${level}</b> <br>  Press any key to start.`;
+        h2.innerHTML= `Game Over! Your score was <b>${level}</b> <br>  Press any key or tap to start.`;
         document.querySelector("body").style.backgroundColor="red";
         setTimeout(function() {
             document.querySelector("body").style.backgroundColor="white";
@@ -78,7 +82,11 @@ function checkAns(idx) {
     };
 }
 
-function btnPress() {
+function btnPress(event) {
+    // Before the game starts, let the tap through so that it starts the game.
+    if (!started) return;
+    event.stopPropagation();
+
     // console.log(this);
     let btn = this;
     userFlash(btn);
