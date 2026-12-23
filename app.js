@@ -43,7 +43,7 @@ function levelUp() {
     h2.innerText = `Level ${level}`;
 
     //random btn choose
-    let randIdx = Math.floor(Math.random() * 3);
+    let randIdx = Math.floor(Math.random() * btns.length);
     let randColor = btns[randIdx];
     let randBtn = document.querySelector(`.${randColor}`);
     // console.log(randIdx);
